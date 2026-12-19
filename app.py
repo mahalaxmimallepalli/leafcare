@@ -10,7 +10,7 @@ st.write("Upload a leaf photo to get the likely disease and a confidence score. 
 @st.cache_resource
 def load_model():
     # Pretrained MobileNetV2 plant disease model (PlantVillage dataset)
-    return pipeline("image-classification", model="ombhojane/healthyPlantsModel")
+    return pipeline("image-classification", model="ombhojane/healthyPlantsModel", image_processor="google/mobilenet_v2_1.0_224")
 
 def clean(label):
     return label.replace("___", " - ").replace("_", " ")
